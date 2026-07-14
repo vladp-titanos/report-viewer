@@ -1,0 +1,11 @@
+node_modules
+npm-debug.log
+.git
+.gitignore
+.env
+credentials.json
+data
+test
+*.db
+*.db-shm
+*.db-wal

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= report.model %> · Allure report</title>
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body class="report-page">
+    <header class="report-bar">
+      <a href="/" class="back-link">← All reports</a>
+      <p>
+        <strong><%= report.model %></strong>
+        <span>
+          <%= report.year %> / <%= report.quarter %> /
+          <%= report.env_name %> / <%= report.version_deployed %>
+        </span>
+      </p>
+    </header>
+    <iframe
+      class="report-frame"
+      src="/reports/<%= report.id %>/index.html"
+      title="Allure report for <%= report.model %>"
+    ></iframe>
+  </body>
+</html>

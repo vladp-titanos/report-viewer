@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Allure reports</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Google Drive</p>
+          <h1>Allure reports</h1>
+          <p class="subtitle">Choose an immutable test report to inspect.</p>
+        </div>
+        <button id="reindex-button" type="button">Reindex Drive</button>
+      </header>
+
+      <section class="toolbar" aria-label="Report filters">
+        <div class="filter-field filter-field-wide">
+          <label for="report-search">Search</label>
+          <input
+            id="report-search"
+            type="search"
+            placeholder="Filter by version or model"
+            autocomplete="off"
+          >
+        </div>
+        <div class="filter-field">
+          <label for="filter-year">Year</label>
+          <select id="filter-year"></select>
+        </div>
+        <div class="filter-field">
+          <label for="filter-quarter">Quarter</label>
+          <select id="filter-quarter"></select>
+        </div>
+        <div class="filter-field">
+          <label for="filter-env">Environment</label>
+          <select id="filter-env"></select>
+        </div>
+        <div class="filter-field">
+          <label for="filter-action">Action</label>
+          <select id="filter-action"></select>
+        </div>
+        <p id="status-message" class="status" aria-live="polite"></p>
+      </section>
+
+      <% if (reports.length === 0) { %>
+        <section class="empty-state">
+          <h2>No reports indexed</h2>
+          <p>Check the configured Drive root, then run Reindex Drive.</p>
+        </section>
+      <% } else { %>
+        <div class="table-wrap">
+          <table id="reports-table">
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th>Quarter</th>
+                <th>Environment</th>
+                <th>Version</th>
+                <th>Model</th>
+                <th class="action-col">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% reports.forEach((report) => { %>
+                <tr
+                  data-report-row
+                  data-year="<%= report.year %>"
+                  data-quarter="<%= report.quarter %>"
+                  data-env="<%= report.env_name %>"
+                  data-action="<%= report.has_index_html ? 'view' : 'drive' %>"
+                  data-search="<%= [
+                    report.year,
+                    report.quarter,
+                    report.env_name,
+                    report.version_deployed,
+                    report.model,
+                    report.report_path,
+                  ].join(' ').toLowerCase() %>"
+                >
+                  <td><%= report.year %></td>
+                  <td><%= report.quarter %></td>
+                  <td><%= report.env_name %></td>
+                  <td><%= report.version_deployed %></td>
+                  <td class="model-col" title="<%= report.model %>">
+                    <%= report.model %>
+                  </td>
+                  <td class="action-col">
+                    <% if (report.has_index_html) { %>
+                      <a class="open-link" href="/view/<%= report.id %>">View report</a>
+                    <% } else { %>
+                      <a
+                        class="open-link open-link-secondary"
+                        href="https://drive.google.com/drive/folders/<%= report.root_folder_id %>"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >Open in Drive</a>
+                    <% } %>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+          <p id="no-filter-results" class="empty-filter" hidden>
+            No reports match the current filters.
+          </p>
+        </div>
+      <% } %>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+services:
+  allure-viewer:
+    build: .
+    init: true
+    environment:
+      DRIVE_ROOT_FOLDER_ID: ${DRIVE_ROOT_FOLDER_ID}
+      OAUTH_CLIENT_PATH: /config/oauth-client.json
+      TOKEN_PATH: /data/token.json
+      DB_PATH: /data/reports.db
+      PORT: ${PORT:-3000}
+      OAUTH_CALLBACK_PORT: ${OAUTH_CALLBACK_PORT:-8080}
+    ports:
+      - "127.0.0.1:${PORT:-3000}:${PORT:-3000}"
+      - "127.0.0.1:${OAUTH_CALLBACK_PORT:-8080}:${OAUTH_CALLBACK_PORT:-8080}"
+    volumes:
+      - type: bind
+        source: ./credentials.json
+        target: /config/oauth-client.json
+        read_only: true
+        bind:
+          create_host_path: false
+      - allure-viewer-data:/data
+
+volumes:
+  allure-viewer-data:
